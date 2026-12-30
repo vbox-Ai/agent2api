@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T11:44:33Z",
+  "updatedAt": "2026-12-30T11:49:05Z",
   "enabled": true,
   "plugins": [
     {
@@ -41,15 +41,15 @@
       "version": "0.1.5",
       "tag": "v0.1.5",
       "prerelease": false,
-      "publishedAt": "2026-12-30T11:44:33Z",
+      "publishedAt": "2026-12-30T11:49:05Z",
       "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码轮换、活动签到、活动 Token 余额与对话。",
       "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.1.5",
       "asset": {
         "name": "agent2api-wasm-mingzhu-0.1.5-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
         "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/v0.1.5/agent2api-wasm-mingzhu-0.1.5-wasm32-unknown-unknown.zip",
-        "size": 130240,
-        "sha256": "151374935306c79a97ddb5b4bdd8ecf3966cc359f7b6a929976b4f7fb021df6a"
+        "size": 130242,
+        "sha256": "db567701a4a3986cb677e43b9a8b19214dff422daaff3272d39e84d54afc7dde"
       }
     }
   ]
