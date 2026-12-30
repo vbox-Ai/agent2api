@@ -1,0 +1,33 @@
+# 明珠Ai Agent2API 提供商源
+
+本仓库提供「明珠Ai」（https://mz.rqez.cn）的 Agent2API 提供商插件与自定义插件源。
+
+## 自定义源地址
+
+```text
+https://raw.githubusercontent.com/vbox-Ai/agent2api/main/catalog.json
+```
+
+GitHub 访问受阻时可用：
+
+```text
+https://ghfast.top/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/catalog.json
+```
+
+Agent2API → 插件 → 更多操作 → 添加自定义插件源，粘贴上面的地址。
+
+## 插件
+
+- 插件 ID：`agent2api-wasm-mingzhu`
+- 提供商：`mingzhu`（明珠Ai）
+- 版本：`0.1.4`
+- 登录：邮箱密码登录、邮箱验证码注册（自动邀请码）、API Key / access_token 导入
+- 活动账户：自动绑定「十亿启航」活动 Key，每日签到领取 Token
+- 对话：优先 `/campaign/v1/chat/completions`，回退 `/v1/chat/completions`
+
+Release 资产：
+
+```text
+agent2api-wasm-mingzhu-0.1.4-wasm32-unknown-unknown.zip
+SHA-256: 8e4bc0b26c97d893bbceb8a5b8b7d9bb3f7e2902a07325d2667e483f12b719ad
+```
