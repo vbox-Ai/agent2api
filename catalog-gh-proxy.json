@@ -1,8 +1,57 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T13:15:09Z",
+  "updatedAt": "2026-12-30T16:32:01Z",
   "enabled": true,
   "plugins": [
+    {
+      "id": "agent2api-wasm-sybil",
+      "name": "Sybil",
+      "description": "接入 Sybil（api.hub.sybil.com）：API Key 导入 + 邮箱密码登录自动创建 Key（含 OTP 与人工建 Key 兜底）+ 用量与额度面板 + 模型目录 + OpenAI 兼容流式对话。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "sybil",
+          "label": "Sybil"
+        }
+      ],
+      "origins": [
+        "https://api.hub.sybil.com",
+        "https://sybil.com"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "locks.v1",
+        "state.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://sybil.com",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/sybil.svg",
+      "version": "0.1.0",
+      "tag": "sybil-v0.1.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-30T16:32:01Z",
+      "notes": "Sybil 提供商插件：API Key 导入、邮箱密码登录自动建 Key、OTP 二次验证、用量/额度面板、模型目录与流式对话。",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/sybil-v0.1.0",
+      "asset": {
+        "name": "agent2api-wasm-sybil-0.1.0-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/sybil-v0.1.0/agent2api-wasm-sybil-0.1.0-wasm32-unknown-unknown.zip",
+        "size": 122745,
+        "sha256": "f2bca1aa3b7eac050b14cdfa9e2ce8e8606e4bc27bbfb07179eb291a1116588c"
+      }
+    },
     {
       "id": "agent2api-wasm-mingzhu",
       "name": "明珠Ai",
