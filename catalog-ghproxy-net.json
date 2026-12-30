@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T12:51:06Z",
+  "updatedAt": "2026-12-30T13:15:09Z",
   "enabled": true,
   "plugins": [
     {
@@ -51,6 +51,187 @@
         "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/v0.1.7/agent2api-wasm-mingzhu-0.1.7-wasm32-unknown-unknown.zip",
         "size": 130180,
         "sha256": "bf9800a42ad26f9f8ccd6dd96becc179edbc3bbb2c2752e12d578af74a3d6aa5"
+      }
+    },
+    {
+      "id": "agent2api-wasm-trae",
+      "name": "Trae",
+      "description": "接入国内版，提供流式对话与模型目录查询，支持桌面授权或手动导入并自动续期，可查积分套餐并每日签到。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "trae",
+          "label": "Trae",
+          "order": 26,
+          "default_enabled": true
+        }
+      ],
+      "origins": [
+        "https://trae-api-cn.mchost.guru",
+        "https://api5-normal.mchost.guru",
+        "https://api.trae.cn",
+        "https://api.trae.com.cn",
+        "https://www.trae.cn",
+        "https://*.volces.com",
+        "https://*.bytedancevod.com",
+        "https://*.tos-cn-beijing.volces.com",
+        "https://*.tos-cn-shanghai.volces.com",
+        "https://*.tos-cn-guangzhou.volces.com",
+        "https://*.ibytedtos.com",
+        "https://*.snssdk.com",
+        "https://*.byteimg.com",
+        "https://*.ibyteimg.com",
+        "https://*.bytedanceapi.com",
+        "https://*.bytevcloudapi.com",
+        "https://*.volcengineapi.com",
+        "https://*.bytegecko.com"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "resources.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "random.v1",
+        "runtime.platform.v1",
+        "locks.v1",
+        "state.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "login.managed.v1",
+        "login.loopback.v1",
+        "checkin.rolling.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/vbox-Ai/agent2api",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/trae.png",
+      "version": "0.1.16+fork.28",
+      "tag": "trae-v0.1.16-fork.28",
+      "prerelease": false,
+      "publishedAt": "2026-12-30T13:14:59Z",
+      "notes": "Trae 0.1.16+fork.28",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/trae-v0.1.16-fork.28",
+      "asset": {
+        "name": "agent2api-wasm-trae-0.1.16+fork.28-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/trae-v0.1.16-fork.28/agent2api-wasm-trae-0.1.16%2Bfork.28-wasm32-unknown-unknown.zip",
+        "size": 478623,
+        "sha256": "73d4b908a84d2d21eec1aafc8581e188c937465204c751fd03b67bd9b04e3f11"
+      }
+    },
+    {
+      "id": "agent2api-wasm-havos",
+      "name": "Havos",
+      "description": "Havos 桌面端（AI 员工）接入：账号密码登录 / 手机号注册 / 凭据导入，模型目录、OpenAI 兼容流式对话与积分余额。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "havos",
+          "label": "Havos",
+          "order": 28,
+          "default_enabled": false
+        }
+      ],
+      "origins": [
+        "https://myhavos.com"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "random.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "errors.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "state.v1",
+        "chat.stream.v1",
+        "request.context.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/vbox-Ai/agent2api",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/havos.png",
+      "version": "0.1.0",
+      "tag": "havos-v0.1.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-30T13:15:04Z",
+      "notes": "Havos 0.1.0",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/havos-v0.1.0",
+      "asset": {
+        "name": "agent2api-wasm-havos-0.1.0-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/havos-v0.1.0/agent2api-wasm-havos-0.1.0-wasm32-unknown-unknown.zip",
+        "size": 138492,
+        "sha256": "1336e23651db0567eb4b0cbd18d95a54a87fec0f2be8f1d1f3b6d1b8c2a55269"
+      }
+    },
+    {
+      "id": "agent2api-wasm-intern-inkstone",
+      "name": "书生·端砚 客户端通道",
+      "description": "接入书生·端砚（Intern InkStone）的双通道插件：设置里可选桌面客户端协议、TokenPlan API Key，或 auto（客户端优先，登录态不可用时自动切 TokenPlan）；支持网页登录（内嵌浏览器 / 系统浏览器回调）、手机号验证码 / uaa-token / API Key 登录，兼容 magpie 旧插件导出的账号 JSON；提供模型目录（含 free/rate）、墨点余额/5h/7d/墨点包/限速额度卡、API Key 探测重试/可选清理旧 Key、token.refresh 真实续期与回退、TokenPlan 图片本地预检。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "intern-inkstone-api",
+          "label": "书生·端砚（客户端通道）",
+          "order": 110,
+          "default_enabled": true
+        }
+      ],
+      "origins": [
+        "https://discovery.intern-ai.org.cn",
+        "https://discovery-api.intern-ai.org.cn",
+        "https://sso.openxlab.org.cn"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "resources.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "random.v1",
+        "locks.v1",
+        "catalog.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.callback.v1",
+        "login.sms.v1",
+        "login.captcha.aliyun.v1",
+        "state.v1",
+        "settings.v1",
+        "settings.schema.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/vbox-Ai/agent2api",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/intern-inkstone.svg",
+      "version": "0.7.0",
+      "tag": "inkstone-v0.7.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-30T13:15:09Z",
+      "notes": "书生·端砚 客户端通道 0.7.0",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/inkstone-v0.7.0",
+      "asset": {
+        "name": "agent2api-wasm-intern-inkstone-0.7.0-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/inkstone-v0.7.0/agent2api-wasm-intern-inkstone-0.7.0-wasm32-unknown-unknown.zip",
+        "size": 202101,
+        "sha256": "e9516e7c90ae1f4c856b05cb5bb27a77dad4e0860035d4c6d2d9578b403aa6ae"
       }
     }
   ]
