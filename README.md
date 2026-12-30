@@ -31,3 +31,14 @@ Release 资产：
 agent2api-wasm-mingzhu-0.1.5-wasm32-unknown-unknown.zip
 SHA-256: 151374935306c79a97ddb5b4bdd8ecf3966cc359f7b6a929976b4f7fb021df6a
 ```
+
+
+## 备用代理源
+
+```text
+https://raw.githubusercontent.com/vbox-Ai/agent2api/main/catalog-gh-proxy.json
+https://raw.githubusercontent.com/vbox-Ai/agent2api/main/catalog-gh-proxy-org.json
+https://raw.githubusercontent.com/vbox-Ai/agent2api/main/catalog-ghproxy-net.json
+```
+
+上面的 `catalog-gh-proxy*.json` 已把插件下载 URL 一并指向对应代理节点。
