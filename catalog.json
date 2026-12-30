@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-30T11:35:20Z",
+  "enabled": true,
+  "plugins": [
+    {
+      "id": "agent2api-wasm-mingzhu",
+      "name": "明珠Ai",
+      "description": "接入明珠Ai：邮箱密码登录、邮箱验证码注册并自动关联邀请码、自动绑定「十亿启航」活动账户与活动 Key、每日自动签到、活动 Token 余额、模型目录与 OpenAI 兼容对话。",
+      "category": "web",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "mingzhu",
+          "label": "明珠Ai"
+        }
+      ],
+      "origins": [
+        "https://mz.rqez.cn"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "locks.v1",
+        "state.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "settings.schema.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/vbox-Ai/agent2api",
+      "icon": "https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
+      "version": "0.1.4",
+      "tag": "v0.1.4",
+      "prerelease": false,
+      "publishedAt": "2026-12-30T11:35:20Z",
+      "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码轮换、活动签到、活动 Token 余额与对话。",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.1.4",
+      "asset": {
+        "name": "agent2api-wasm-mingzhu-0.1.4-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "url": "https://github.com/vbox-Ai/agent2api/releases/download/v0.1.4/agent2api-wasm-mingzhu-0.1.4-wasm32-unknown-unknown.zip",
+        "size": 130173,
+        "sha256": "8e4bc0b26c97d893bbceb8a5b8b7d9bb3f7e2902a07325d2667e483f12b719ad"
+      }
+    }
+  ]
+}
