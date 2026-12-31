@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T04:44:36Z",
+  "updatedAt": "2026-12-31T14:39:40Z",
   "enabled": true,
   "plugins": [
     {
       "id": "agent2api-wasm-mingzhu",
       "name": "明珠Ai",
-      "description": "接入明珠Ai：邮箱密码登录、邮箱验证码注册并自动关联邀请码、自动绑定「十亿启航」活动账户与活动 Key、每日自动签到、活动 Token 余额、模型目录与 OpenAI 兼容对话。",
+      "description": "接入明珠Ai（mz.rqez.cn）：支持邮箱密码登录、邮箱验证码注册并自动写入邀请码、登录后同步到 Agent2API、自动绑定活动账户与活动 Key、每日自动签到领取活动 Token、模型目录与 OpenAI 兼容对话。",
       "category": "agent",
       "protocol": 1,
       "abi": 1,
@@ -38,20 +38,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "version": "0.2.0",
-      "tag": "v0.2.0",
+      "version": "0.2.1",
+      "tag": "v0.2.1",
       "prerelease": false,
-      "publishedAt": "2026-12-31T04:44:36Z",
-      "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码轮换、活动签到、活动 Token 余额与对话。v0.2.0：词表轮换导致 403（命中「制造毒品」）；出站关键词零宽中和词表扩到 103 条。",
-      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.0",
+      "publishedAt": "2026-12-31T14:39:40Z",
+      "notes": "明珠Ai 提供商插件：邮箱登录/注册、活动签到、活动 Token 余额、对话；0.2.1 增加 403 内容审核自动兜底（词表未覆盖的新词触发时自动全汉字插零宽重发），保留 103 词零成本首轮中和。",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.0-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.0/agent2api-wasm-mingzhu-0.2.0-wasm32-unknown-unknown.zip",
-        "size": 133497,
-        "sha256": "32e247285765611b9801dcfe067b7b77309cb4af7da14549dce14981c00c4b7a"
-      }
+        "size": 134820,
+        "sha256": "67ecfbcbf3b06db65d0c38ef7bc20fa40f2c777e1042c45f1bdd2ad89ddfaa5b",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.1/agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip"
+      },
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
+      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.1"
     },
     {
       "id": "agent2api-wasm-trae",
@@ -111,17 +111,17 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/trae.png",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
       "version": "0.1.16+fork.28",
       "tag": "trae-v0.1.16-fork.28",
       "prerelease": false,
       "publishedAt": "2026-12-30T13:14:59Z",
       "notes": "Trae 0.1.16+fork.28",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/trae-v0.1.16-fork.28",
+      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/trae-v0.1.16-fork.28",
       "asset": {
         "name": "agent2api-wasm-trae-0.1.16+fork.28-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/trae-v0.1.16-fork.28/agent2api-wasm-trae-0.1.16%2Bfork.28-wasm32-unknown-unknown.zip",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/trae-v0.1.16-fork.28/agent2api-wasm-trae-0.1.16+fork.28-wasm32-unknown-unknown.zip",
         "size": 478623,
         "sha256": "73d4b908a84d2d21eec1aafc8581e188c937465204c751fd03b67bd9b04e3f11"
       }
@@ -162,13 +162,13 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/havos.png",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
       "version": "0.1.0",
       "tag": "havos-v0.1.0",
       "prerelease": false,
       "publishedAt": "2026-12-30T13:15:04Z",
       "notes": "Havos 0.1.0",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/havos-v0.1.0",
+      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/havos-v0.1.0",
       "asset": {
         "name": "agent2api-wasm-havos-0.1.0-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
@@ -219,13 +219,13 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/intern-inkstone.svg",
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
       "version": "0.7.0",
       "tag": "inkstone-v0.7.0",
       "prerelease": false,
       "publishedAt": "2026-12-30T13:15:09Z",
       "notes": "书生·端砚 客户端通道 0.7.0",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/inkstone-v0.7.0",
+      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/inkstone-v0.7.0",
       "asset": {
         "name": "agent2api-wasm-intern-inkstone-0.7.0-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
@@ -233,6 +233,58 @@
         "size": 202101,
         "sha256": "e9516e7c90ae1f4c856b05cb5bb27a77dad4e0860035d4c6d2d9578b403aa6ae"
       }
+    },
+    {
+      "id": "meoo-agent2api",
+      "name": "Meoo 秒悟",
+      "description": "接入 Meoo 秒悟 Agent（需 Agent2API 3.7.6+）：桌面端支持内嵌网页登录（自动捕获 meoo.com 网页 Cookie 并创建个人 meoo_ak_ API Key，每日签到可用），也可粘贴 API Key 或凭据文本；支持对话与 conversation_id 会话续接、按账号刷新的全局模型与性能档位目录（按 availability 过滤可用模型并支持 auto）、积分用量查询，以及用网页 Cookie 领取每日登录积分；每次对话前从项目列表自动解析当前可用项目：保存的 projectUrlId 已删除或冻结时自动切换到活跃项目（没有则新建）并写回账号；运行中项目失效也会自动恢复并重试对话。 0.2.0 修复网页登录只转发两个必需 Cookie 导致登录后仍报 NEED_LOGIN 的问题：抓取并转发 meoo.com 全部同站 Cookie，并正确识别 data:null 未登录响应。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "meoo",
+          "label": "Meoo 秒悟"
+        }
+      ],
+      "origins": [
+        "https://meoo.com",
+        "https://account.aliyun.com",
+        "https://passport.aliyun.com"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "random.v1",
+        "locks.v1",
+        "state.v1",
+        "sessions.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.webview-capture.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://meoo.com",
+      "version": "0.2.0",
+      "tag": "meoo-v0.2.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-31T14:39:40Z",
+      "notes": "Meoo 秒悟提供商插件：网页登录/API Key/凭据导入、对话会话续接、模型目录、积分用量、每日签到；0.2.0 修复网页登录只转发两个 Cookie 导致登录后仍报 NEED_LOGIN（捕获全部 meoo.com 同站 Cookie，并识别 data:null 未登录响应）。",
+      "asset": {
+        "name": "meoo-agent2api-0.2.0-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "size": 261899,
+        "sha256": "42fe32e54e125a54e731f5657dd1901c5923d4e45f8919695a26602ad7e8613a",
+        "url": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/download/meoo-v0.2.0/meoo-agent2api-0.2.0-wasm32-unknown-unknown.zip"
+      },
+      "icon": "https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
+      "page": "https://ghproxy.net/https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.0"
     }
   ]
 }
