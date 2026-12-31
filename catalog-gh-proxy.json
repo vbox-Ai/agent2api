@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T20:33:25Z",
+  "updatedAt": "2026-12-31T04:44:36Z",
   "enabled": true,
   "plugins": [
     {
@@ -88,18 +88,18 @@
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "version": "0.1.9",
-      "tag": "v0.1.9",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "prerelease": false,
-      "publishedAt": "2026-12-30T20:33:25Z",
-      "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码轮换、活动签到、活动 Token 余额与对话。v0.1.9：修复内容审核 403 被误判为登录失效（全部账号要求重新登录），并对出站请求关键词做零宽中和。",
-      "page": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/tag/v0.1.9",
+      "publishedAt": "2026-12-31T04:44:36Z",
+      "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码轮换、活动签到、活动 Token 余额与对话。v0.2.0：词表轮换导致 403（命中「制造毒品」）；出站关键词零宽中和词表扩到 103 条。",
+      "page": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.0",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.1.9-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.0-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/v0.1.9/agent2api-wasm-mingzhu-0.1.9-wasm32-unknown-unknown.zip",
-        "size": 132638,
-        "sha256": "2a67929f535c398e2b1eab2258ba901f5071cd7a2e42561a0629ebe142384e57"
+        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.0/agent2api-wasm-mingzhu-0.2.0-wasm32-unknown-unknown.zip",
+        "size": 133497,
+        "sha256": "32e247285765611b9801dcfe067b7b77309cb4af7da14549dce14981c00c4b7a"
       }
     },
     {
