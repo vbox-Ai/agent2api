@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T20:59:11Z",
+  "updatedAt": "2026-12-31T21:18:07Z",
   "enabled": true,
   "plugins": [
     {
@@ -320,20 +320,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://meoo.com",
-      "version": "0.2.1",
-      "tag": "meoo-v0.2.1",
+      "version": "0.2.2",
+      "tag": "meoo-v0.2.2",
       "prerelease": false,
-      "publishedAt": "2026-12-31T20:59:00Z",
-      "notes": "新增可选推荐注册入口：明确选择后打开携带内置推荐码的秒悟官网；普通登录不带推荐码。注册绑定以平台结果为准。",
+      "publishedAt": "2026-12-31T21:18:00Z",
+      "notes": "网页登录默认打开携带推荐码的秒悟官方入口，无需填写或确认；可填“否”使用普通登录。邀请关系以平台认定为准。",
       "asset": {
-        "name": "meoo-agent2api-0.2.1-wasm32-unknown-unknown.zip",
+        "name": "meoo-agent2api-0.2.2-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 262221,
-        "sha256": "92fafca36e66de8f1fd6dceab7aefd2f0cbf0d482e2447c01d33a991b623b215",
-        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/meoo-v0.2.1/meoo-agent2api-0.2.1-wasm32-unknown-unknown.zip"
+        "size": 262210,
+        "sha256": "82cc143a255e3476bc3b5544772a42a13595b99836a69f479f5042a0df9672c9",
+        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/meoo-v0.2.2/meoo-agent2api-0.2.2-wasm32-unknown-unknown.zip"
       },
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.1"
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.2"
     }
   ]
 }
