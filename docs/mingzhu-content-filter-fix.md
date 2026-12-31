@@ -203,3 +203,32 @@ POST https://mz.rqez.cn/campaign/v1/chat/completions
 | 账号原密文备份 | `Downloads\agent2api\mingzhu-plugin-src\_backup-0.1.7\accounts_rows_backup.json` |
 
 回滚：在 App 插件页安装旧版包（0.1.7 原包）即可；或恢复对应备份目录源文件重新构建。若曾手工改过账号表，用 `accounts_rows_backup.json` 把 4 条 `data` 写回 `accounts` 表（由用户在停机窗口操作）。
+
+
+---
+
+## 9. 复发记录 2026-12-31 13:30（+08）：词表轮换为「制造毒品」，发布 0.2.0
+
+**现象**：小请求（只发网关提示词 + 一句话）200，但 DeepSeek Harness 带完整会话的大上下文请求（8~9 条消息、约 244KB）连续 403：
+
+```text
+403: {"message":"内容涉及违规，无法处理该请求。","type":"invalid_request_error"}
+```
+
+网关归类仍为 `plugin:mingzhu:content`（`switch_provider`/`deprioritize`），账号不会标红，但该条请求失败。
+
+**本次词表变了**：
+- 0.1.9 收录的 11 个旧词（制毒、易制毒、制毒原理、制毒现场、裸聊、迷奸、轮奸、儿童色情、援交、催情药、春药）此刻全部 200，已经不在词表里。
+- 新命中词：**「制造毒品」**（单独「毒品」不命中，整词「制造毒品」命中）。
+- 触发位置：会话历史里上一轮上游返回的 `reasoning_content`（解释“制毒”时写了「制造毒品的行为…」）随请求重发；0.1.9 只中和 19 个词，没盖住「制造毒品」，整条请求 403。
+
+**0.2.0 修复**：
+- `FILTER_TERMS` 19 → 103 条（`src/shared.rs`）：毒品/药物（毒品、吸毒、贩毒、冰毒、海洛因、大麻…，其中「毒品」可覆盖「制造毒品」等组合）、色情/性、诈骗/资金/身份、网络安全/逆向（旧 19 词 + 漏洞利用、木马、病毒、勒索、免杀、提权、shellcode、C2…）、暴力/自杀等常见词；ASCII 词仍要求整词边界。
+- 版本 0.1.9 → 0.2.0；wasm 354,164 B，sha256 `88e52b3c3bc2b3c6bd7ec86a7ada9ab628aaef9178233e7b48b54502d24dec34`；zip 133,497 B，sha256 `32e247285765611b9801dcfe067b7b77309cb4af7da14549dce14981c00c4b7a`。
+- 复现验证：从 DSH 会话重建 13:30 请求（system=promptText + 摘要 + 消息），0.1.9 中和后仍 403；二分定位到 msg[1] 偏移 43243..43286 的 `"制毒"指制造毒品的行为…`；0.2.0 中和后整体与逐条均 200。
+
+**同源备选（已实测未采用）**：在所有相邻汉字之间插入 U+200B 可通杀中文词表（prompt 200，模型正常回答“破小鸭@：测试成功”，也能正确理解被拆词），代价是 prompt_tokens 14,878 → 24,019（约 +61%），故仍用词表方案。
+
+**163 邮箱**：`GET https://mz.rqez.cn/api/v1/settings/public` 返回 `registration_enabled: true`、`email_verify_enabled: true`、`registration_email_suffix_whitelist: ["@qq.com"]`。实测 `POST /api/v1/auth/send-verify-code`：163 → 400 `EMAIL_SUFFIX_NOT_ALLOWED, allowed suffixes: @qq.com`；qq → 200。**163 邮箱不能注册明珠；登录只要求已有账号，不校验后缀**（白名单只约束注册/发码）。
+
+**当前限制**：词表随时轮换，遇到新词按第 6 节二分定位并补进 `FILTER_TERMS` 重发版；0.2.0 已装到本机插件目录但需 App 重新加载/重启后生效（遵守红线，未关闭 Agent2API）。
