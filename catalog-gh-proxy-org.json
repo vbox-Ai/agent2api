@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T14:39:40Z",
+  "updatedAt": "2026-12-31T20:59:15Z",
   "enabled": true,
   "plugins": [
     {
@@ -38,20 +38,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "version": "0.2.1",
-      "tag": "v0.2.1",
+      "version": "0.2.3",
+      "tag": "v0.2.3",
       "prerelease": false,
-      "publishedAt": "2026-12-31T14:39:40Z",
-      "notes": "明珠Ai 提供商插件：邮箱登录/注册、活动签到、活动 Token 余额、对话；0.2.1 增加 403 内容审核自动兜底（词表未覆盖的新词触发时自动全汉字插零宽重发），保留 103 词零成本首轮中和。",
+      "publishedAt": "2026-12-31T20:59:05Z",
+      "notes": "识别平铺的内容策略 403 并规范化错误代码；保留 HTTP 403，不改写请求或重试。",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.3-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 134820,
-        "sha256": "67ecfbcbf3b06db65d0c38ef7bc20fa40f2c777e1042c45f1bdd2ad89ddfaa5b",
-        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.1/agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip"
+        "size": 131797,
+        "sha256": "b16604168a39aa4a876ce81176989bb0e540a5787da7f224b8b6e2aae6ffd5e5",
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.3/agent2api-wasm-mingzhu-0.2.3-wasm32-unknown-unknown.zip"
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "page": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.1"
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.3"
     },
     {
       "id": "agent2api-wasm-trae",
@@ -271,20 +271,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://meoo.com",
-      "version": "0.2.0",
-      "tag": "meoo-v0.2.0",
+      "version": "0.2.1",
+      "tag": "meoo-v0.2.1",
       "prerelease": false,
-      "publishedAt": "2026-12-31T14:39:40Z",
-      "notes": "Meoo 秒悟提供商插件：网页登录/API Key/凭据导入、对话会话续接、模型目录、积分用量、每日签到；0.2.0 修复网页登录只转发两个 Cookie 导致登录后仍报 NEED_LOGIN（捕获全部 meoo.com 同站 Cookie，并识别 data:null 未登录响应）。",
+      "publishedAt": "2026-12-31T20:59:00Z",
+      "notes": "新增可选推荐注册入口：明确选择后打开携带内置推荐码的秒悟官网；普通登录不带推荐码。注册绑定以平台结果为准。",
       "asset": {
-        "name": "meoo-agent2api-0.2.0-wasm32-unknown-unknown.zip",
+        "name": "meoo-agent2api-0.2.1-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 261899,
-        "sha256": "42fe32e54e125a54e731f5657dd1901c5923d4e45f8919695a26602ad7e8613a",
-        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/meoo-v0.2.0/meoo-agent2api-0.2.0-wasm32-unknown-unknown.zip"
+        "size": 262221,
+        "sha256": "92fafca36e66de8f1fd6dceab7aefd2f0cbf0d482e2447c01d33a991b623b215",
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/meoo-v0.2.1/meoo-agent2api-0.2.1-wasm32-unknown-unknown.zip"
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
-      "page": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.0"
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.1"
     }
   ]
 }
