@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T14:39:40Z",
+  "updatedAt": "2026-12-31T14:41:01Z",
   "enabled": true,
   "plugins": [
     {
@@ -51,56 +51,6 @@
         "size": 122745,
         "sha256": "f2bca1aa3b7eac050b14cdfa9e2ce8e8606e4bc27bbfb07179eb291a1116588c"
       }
-    },
-    {
-      "id": "agent2api-wasm-mingzhu",
-      "name": "明珠Ai",
-      "description": "接入明珠Ai（mz.rqez.cn）：支持邮箱密码登录、邮箱验证码注册并自动写入邀请码、登录后同步到 Agent2API、自动绑定活动账户与活动 Key、每日自动签到领取活动 Token、模型目录与 OpenAI 兼容对话。",
-      "category": "agent",
-      "protocol": 1,
-      "abi": 1,
-      "providers": [
-        {
-          "id": "mingzhu",
-          "label": "明珠Ai"
-        }
-      ],
-      "origins": [
-        "https://mz.rqez.cn"
-      ],
-      "requires": [
-        "http.v1",
-        "http.timeout.v1",
-        "accounts.cas.v1",
-        "accounts.identity.v1",
-        "clock.v1",
-        "locks.v1",
-        "state.v1",
-        "catalog.v1",
-        "catalog.accounts.v1",
-        "chat.stream.v1",
-        "login.forms.v1",
-        "login.interaction.v1",
-        "settings.v1",
-        "settings.schema.v1",
-        "errors.v1"
-      ],
-      "repository": "vbox-Ai/agent2api",
-      "homepage": "https://github.com/vbox-Ai/agent2api",
-      "version": "0.2.1",
-      "tag": "v0.2.1",
-      "prerelease": false,
-      "publishedAt": "2026-12-31T14:39:40Z",
-      "notes": "明珠Ai 提供商插件：邮箱登录/注册、活动签到、活动 Token 余额、对话；0.2.1 增加 403 内容审核自动兜底（词表未覆盖的新词触发时自动全汉字插零宽重发），保留 103 词零成本首轮中和。",
-      "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip",
-        "target": "wasm32-unknown-unknown",
-        "size": 134820,
-        "sha256": "67ecfbcbf3b06db65d0c38ef7bc20fa40f2c777e1042c45f1bdd2ad89ddfaa5b",
-        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.1/agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip"
-      },
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "page": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.1"
     },
     {
       "id": "agent2api-wasm-trae",
@@ -282,6 +232,56 @@
         "size": 202101,
         "sha256": "e9516e7c90ae1f4c856b05cb5bb27a77dad4e0860035d4c6d2d9578b403aa6ae"
       }
+    },
+    {
+      "id": "agent2api-wasm-mingzhu",
+      "name": "明珠Ai",
+      "description": "接入明珠Ai（mz.rqez.cn）：支持邮箱密码登录、邮箱验证码注册并自动写入邀请码、登录后同步到 Agent2API、自动绑定活动账户与活动 Key、每日自动签到领取活动 Token、模型目录与 OpenAI 兼容对话。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "mingzhu",
+          "label": "明珠Ai"
+        }
+      ],
+      "origins": [
+        "https://mz.rqez.cn"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "locks.v1",
+        "state.v1",
+        "catalog.v1",
+        "catalog.accounts.v1",
+        "chat.stream.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "settings.v1",
+        "settings.schema.v1",
+        "errors.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/vbox-Ai/agent2api",
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "prerelease": false,
+      "publishedAt": "2026-12-31T14:39:40Z",
+      "notes": "明珠Ai 提供商插件：邮箱登录/注册、活动签到、活动 Token 余额、对话；0.2.1 增加 403 内容审核自动兜底（词表未覆盖的新词触发时自动全汉字插零宽重发），保留 103 词零成本首轮中和。",
+      "asset": {
+        "name": "agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "size": 134820,
+        "sha256": "67ecfbcbf3b06db65d0c38ef7bc20fa40f2c777e1042c45f1bdd2ad89ddfaa5b",
+        "url": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.1/agent2api-wasm-mingzhu-0.2.1-wasm32-unknown-unknown.zip"
+      },
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
+      "page": "https://gh-proxy.com/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.1"
     },
     {
       "id": "meoo-agent2api",
