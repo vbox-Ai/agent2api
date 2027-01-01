@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T02:24:26Z",
+  "updatedAt": "2027-01-01T07:52:16Z",
   "enabled": true,
   "plugins": [
     {
       "id": "agent2api-wasm-mingzhu",
       "name": "明珠Ai",
-      "description": "接入明珠Ai（mz.rqez.cn）：支持邮箱密码登录、邮箱验证码注册并自动写入邀请码、登录后同步到 Agent2API、自动绑定活动账户与活动 Key、每日自动签到领取活动 Token、模型目录与 OpenAI 兼容对话。",
+      "description": "接入明珠Ai（mz.rqez.cn）：支持邮箱密码登录、邮箱验证码注册、登录后同步到 Agent2API、自动绑定「十亿启航」活动账户与活动 Key、每日自动签到领取 1 亿 Token、活动 Token 余额查询、模型目录与 OpenAI 兼容流式对话。",
       "category": "agent",
       "protocol": 1,
       "abi": 1,
@@ -25,6 +25,7 @@
         "accounts.cas.v1",
         "accounts.identity.v1",
         "clock.v1",
+        "random.v1",
         "locks.v1",
         "state.v1",
         "catalog.v1",
@@ -38,20 +39,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "version": "0.2.3",
-      "tag": "v0.2.3",
+      "version": "0.2.5",
+      "tag": "v0.2.5",
       "prerelease": false,
-      "publishedAt": "2026-12-31T20:59:05Z",
-      "notes": "识别平铺的内容策略 403 并规范化错误代码；保留 HTTP 403，不改写请求或重试。",
+      "publishedAt": "2027-01-01T07:50:20Z",
+      "notes": "精简注册界面，保留邮箱验证码注册、登录和活动功能。",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.3-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.5-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 131797,
-        "sha256": "b16604168a39aa4a876ce81176989bb0e540a5787da7f224b8b6e2aae6ffd5e5",
-        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.3/agent2api-wasm-mingzhu-0.2.3-wasm32-unknown-unknown.zip"
+        "size": 132197,
+        "sha256": "ef714e216ba39001904e5382e7fe8670259ce4d16d98fcc6cccfce7264fa43f7",
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.5/agent2api-wasm-mingzhu-0.2.5-wasm32-unknown-unknown.zip"
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.3"
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.5"
     },
     {
       "id": "agent2api-wasm-trae",
