@@ -6,7 +6,8 @@
 
 | 插件 | 版本 | 说明 |
 |---|---|---|
-| 明珠Ai | 0.2.8 | 邮箱注册与验证码重发、登录、活动签到、余额查询与对话（内容策略403自适应重试，DeepSeek按1M上下文声明） |
+| 明珠Ai | 0.2.9 | 邮箱密码登录/注册、邀请码轮换、活动签到、活动 Token 余额与对话；0.2.9 新增「账号均衡/轮换」设置开关（默认开，单号 60 秒满 10 次主动让位）；0.2.8 修复内容策略 403 误判与上下文压缩失败 |
+| TeleAgent 星辰（Magpie） | 0.8.2 | 天翼 AI 星辰超级智能体 magpie 插件：0.8.2 修复对话被内容预检拒绝（400 content_blocked）——汉字零宽拆分重发一次，仍被拒返回 invalid_prompt 不降权 provider |
 | Meoo 秒悟 | 0.2.2 | 网页登录默认打开携带推荐码的秒悟官方入口，无需填写或确认；可填“否”使用普通登录。邀请关系以平台认定为准。 |
 | WorkBuddy 国内版 | 0.1.14 | 传输失败时区分 TLS、超时、连接中断、DNS 和代理错误，保留宿主结构化错误，不回显原始网络详情，不改变请求或重试行为。 |
 | Trae | 0.1.16+fork.28 | Trae 国内版流式对话、模型目录、积分与每日签到 |
@@ -40,3 +41,7 @@ https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/cat
 ## 排障文档
 
 - [明珠Ai 全部账号提示「需要重新登录」：内容审核 403 误判的排查与修复](docs/mingzhu-content-filter-fix.md)
+
+## 排障文档（TeleAgent）
+
+- [TeleAgent 星辰 magpie 插件 0.8.2：内容预检 400「违禁内容」修复说明](docs/magpie-teleagent-0.8.2-fix.md)
