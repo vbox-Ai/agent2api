@@ -416,3 +416,45 @@ Select-String -Path $log -Pattern '签到成功，到账' -Encoding UTF8 | Selec
 - 0.2.7+ 声明了 1M 窗口：客户端侧把最大输出 `max_tokens` 设小一些、定期开新会话，抵消「单请求更大」的长期放大；
 - 保留多账号轮换（本次 01:15:37 单个账号 429 后换号即成功，证明轮换有效）；
 - 429 后不要立刻密集重试：先看 `reset_at`（每日窗口）或等 1–2 分钟（频控窗口，本次 00:49 那拨 00:58 恢复）。
+
+---
+
+## 14. 0.2.9：插件设置新增「账号均衡/轮换」开关（默认开启）
+
+**背景（§13 实证）**：宿主的账号选路对明珠是固定优先级——2078 次请求里 71% 的首试都是同一个号（e3ff6b），其余 4 个号（余额 1 亿–21.7 亿 Token）长期闲置；单号因此更容易撞上频率窗口。
+
+### 14.1 开关
+
+- 键名：`accountBalance`，类型 `boolean`，**默认 `true`**，在 Agent2API 的「插件设置 → 明珠Ai 设置」里显示为 **「账号均衡/轮换」**。
+- 说明文案已写明：开启后统计各账号 60 秒内的对话次数，单号服务满 10 次即主动让位；关闭后完全按宿主原来的优先级选号。
+- 关闭方法：设置 `accountBalance = false`（保存后下一轮对话生效，无需重装插件）。
+
+### 14.2 实现（插件侧，`src/shared.rs`）
+
+插件拿不到宿主的账号优先级列表，所以用宿主已有的「请求限流（429）→ `retry_then_switch`」规则做**软让位**：
+
+1. `forward_chat` 拿到宿主本轮选中的账号（`sdk::account()` 的 `id`）后，若 `accountBalance` 为真，读登录态共享状态 `mingzhu.balance.v1`（`Scope::Login`，CAS 更新，最多重试 8 次，竞争失败则直接放行不阻塞请求）。
+2. 状态结构：`{ "windowStart": ms, "counts": { "<accountId>": n } }`；`now - windowStart >= 60_000` 或时钟回拨时清空计数重开窗口。
+3. 该账号本窗口计数 `>= 10`：返回 `Error::http(429, "明珠Ai 账号均衡轮换：本账号本轮已服务 10 次，让位给优先级里的下一个账号").with_reset(Some(windowStart + 60_000))`。宿主按自有 `mingzhu_rate_limit` 规则（`retry_then_switch`、account 维度、fixed 30s）把本次请求顺延到下一个号——下一个号计数未满，立即接走请求，客户端无感。
+4. 否则计数 +1 后正常转发。
+5. 各账号计数独立；单号上限 10 次/分钟 × 5 个号 = 理论 50 次/分钟，远高于日常 4–7 次/分钟；只有「一个号被打爆」的突发场景才会触发让位，把流量摊到其它号。
+
+### 14.3 为什么不用别的方式
+
+- 宿主没有给插件「设置账号优先级/选择账号」的接口（`account.update` 只能写插件自己的 `pluginSecret/pluginPublic`，`priority` 是宿主列）。
+- `accountBalance=false` 时行为与 0.2.8 一致（只是少了 `balance_allow` 调用）。
+- 0.2.9 其余代码与 0.2.8 相同（429 分类、内容策略零宽重试、`model_limits` 均未改动）。
+
+### 14.4 安装与验证
+
+资产：`agent2api-wasm-mingzhu-0.2.9-wasm32-unknown-unknown.zip`（条目仍为 `pack.json`、`wasm.json`、`mingzhu.wasm`、`assets/mingzhu.svg`；sha256 见同名 `.sha256` 与仓库 catalog）。
+
+```powershell
+# 装好后在 插件设置 → 明珠Ai 设置 里应能看到「账号均衡/轮换」开关（默认开）。
+# 日志验证：单号 60 秒内第 11 次请求会出现
+#   [Upstream] ❌ 明珠Ai 账号均衡轮换：本账号本轮已服务 10 次，让位给优先级里的下一个账号
+#   统一错误规则「请求限流（429）」：HTTP 429，顺延到 <下一个号>
+# 随后该请求由下一个号 200 完成；不同 account=mingzhu-account-… 的首试分布应明显散开。
+```
+
+回滚：把 zip 换回 0.2.8 的包（或 0.2.8 的 `mingzhu.wasm`）重新加载即可；共享状态键 `mingzhu.balance.v1` 24 小时后自动过期，旧版不读它。
