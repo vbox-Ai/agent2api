@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T17:32:35Z",
+  "updatedAt": "2027-01-01T21:40:14Z",
   "enabled": true,
   "plugins": [
     {
@@ -384,18 +384,18 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/ProvidersPlugin/Agent2Providers",
-      "version": "0.1.14",
-      "tag": "workbuddy-v0.1.14",
+      "version": "0.1.15",
+      "tag": "workbuddy-v0.1.15",
       "prerelease": false,
-      "publishedAt": "2027-01-01T02:24:16Z",
-      "notes": "传输失败时区分 TLS、超时、连接中断、DNS 和代理错误，保留宿主结构化错误，不回显原始网络详情，不改变请求或重试行为。",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/workbuddy-v0.1.14",
+      "publishedAt": "2027-01-01T21:40:14Z",
+      "notes": "传输失败时区分 TLS、超时、连接中断、DNS 和代理错误，保留宿主结构化错误，不回显原始网络详情，不改变请求或重试行为。 ｜ 0.1.15：0.1.14 的修复内容重新发版（版本递增，便于已装 0.1.14 的用户收到更新）。",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/workbuddy-v0.1.15",
       "asset": {
-        "name": "agent2api-wasm-workbuddy-0.1.14-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-workbuddy-0.1.15-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 519971,
-        "sha256": "586d0b83cfeb051ac2c41c080ba9d59ffdb228f494e84cabb7a0bdcaa5a633d2",
-        "url": "https://github.com/vbox-Ai/agent2api/releases/download/workbuddy-v0.1.14/agent2api-wasm-workbuddy-0.1.14-wasm32-unknown-unknown.zip"
+        "url": "https://github.com/vbox-Ai/agent2api/releases/download/workbuddy-v0.1.15/agent2api-wasm-workbuddy-0.1.15-wasm32-unknown-unknown.zip",
+        "size": 519877,
+        "sha256": "05d837805a896ec8de05f81c7474264e59faf82317885a7e12d5eee7abd7567e"
       }
     }
   ]
