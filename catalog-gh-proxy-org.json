@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T16:20:12Z",
+  "updatedAt": "2027-01-01T17:32:35Z",
   "enabled": true,
   "plugins": [
     {
@@ -39,20 +39,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "version": "0.2.8",
-      "tag": "v0.2.8",
+      "version": "0.2.9",
+      "tag": "v0.2.9",
       "prerelease": false,
-      "publishedAt": "2027-01-01T16:20:01Z",
-      "notes": "内容策略 403 增加一次自适应兼容重试：仅在识别为内容审核拒绝时对请求字符串做汉字间零宽分隔后重试，原请求不受影响；解决上下文压缩失败。",
+      "publishedAt": "2027-01-01T17:32:35Z",
+      "notes": "明珠Ai 提供商插件：登录/注册同步、邀请码、活动签到、活动 Token 余额与对话。v0.2.9：新增「账号均衡/轮换」开关（默认开），单号 60 秒满 10 次主动让位到下一个账号。",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.8-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.9-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 135091,
-        "sha256": "105e9eb8b5b3fe493edc1139cf1372401310acf0e01899225d9c4ab9c14d2fe9",
-        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.8/agent2api-wasm-mingzhu-0.2.8-wasm32-unknown-unknown.zip"
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.9/agent2api-wasm-mingzhu-0.2.9-wasm32-unknown-unknown.zip",
+        "size": 136698,
+        "sha256": "fc1c5770dd32efb55e28eae02ef1cb5005f9fc0ceee169d52287278f15ccad52"
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.8"
+      "page": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.9"
     },
     {
       "id": "agent2api-wasm-trae",
