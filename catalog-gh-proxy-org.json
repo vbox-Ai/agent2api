@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T21:18:10Z",
+  "updatedAt": "2027-01-01T02:24:26Z",
   "enabled": true,
   "plugins": [
     {
@@ -285,6 +285,68 @@
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/meoo.svg",
       "page": "https://github.com/vbox-Ai/agent2api/releases/tag/meoo-v0.2.2"
+    },
+    {
+      "id": "agent2api-wasm-workbuddy",
+      "name": "WorkBuddy 国内版",
+      "description": "提供国内版对话、传图生图与搜索，支持网页登录、凭据及本机导入与自动续期，可查积分并签到领成长奖励。",
+      "category": "agent",
+      "protocol": 1,
+      "abi": 1,
+      "providers": [
+        {
+          "id": "workbuddy",
+          "label": "WorkBuddy 国内版"
+        }
+      ],
+      "origins": [
+        "https://www.workbuddy.cn",
+        "https://*.workbuddy.cn",
+        "https://copilot.tencent.com",
+        "https://www.codebuddy.cn",
+        "https://wb.tencentbuddy.com",
+        "https://static.workbuddy.cn",
+        "https://acc-1258344699.cos.accelerate.myqcloud.com",
+        "https://ai-corpus-backup-1258344699.cos.ap-beijing.myqcloud.com"
+      ],
+      "requires": [
+        "http.v1",
+        "http.timeout.v1",
+        "accounts.cas.v1",
+        "accounts.identity.v1",
+        "clock.v1",
+        "random.v1",
+        "locks.v1",
+        "state.v1",
+        "catalog.v1",
+        "chat.stream.v1",
+        "protocol.convert.v1",
+        "errors.v1",
+        "tasks.v1",
+        "login.forms.v1",
+        "login.interaction.v1",
+        "desktop.credentials.declarative.v1",
+        "images.v1",
+        "resources.v1",
+        "resources.fetch-public.v1",
+        "settings.v1",
+        "settings.schema.v1"
+      ],
+      "repository": "vbox-Ai/agent2api",
+      "homepage": "https://github.com/ProvidersPlugin/Agent2Providers",
+      "version": "0.1.14",
+      "tag": "workbuddy-v0.1.14",
+      "prerelease": false,
+      "publishedAt": "2027-01-01T02:24:16Z",
+      "notes": "传输失败时区分 TLS、超时、连接中断、DNS 和代理错误，保留宿主结构化错误，不回显原始网络详情，不改变请求或重试行为。",
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/workbuddy-v0.1.14",
+      "asset": {
+        "name": "agent2api-wasm-workbuddy-0.1.14-wasm32-unknown-unknown.zip",
+        "target": "wasm32-unknown-unknown",
+        "size": 519971,
+        "sha256": "586d0b83cfeb051ac2c41c080ba9d59ffdb228f494e84cabb7a0bdcaa5a633d2",
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/untagged-c2243a00359a82f90189/agent2api-wasm-workbuddy-0.1.14-wasm32-unknown-unknown.zip"
+      }
     }
   ]
 }
