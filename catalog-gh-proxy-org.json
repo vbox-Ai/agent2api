@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T08:06:01Z",
+  "updatedAt": "2027-01-01T14:45:24Z",
   "enabled": true,
   "plugins": [
     {
@@ -39,20 +39,20 @@
       ],
       "repository": "vbox-Ai/agent2api",
       "homepage": "https://github.com/vbox-Ai/agent2api",
-      "version": "0.2.6",
-      "tag": "v0.2.6",
+      "version": "0.2.7",
+      "tag": "v0.2.7",
       "prerelease": false,
-      "publishedAt": "2027-01-01T08:05:48Z",
-      "notes": "邮箱验证码步骤支持手动重发，间隔至少 60 秒，无需重新填写邮箱和密码。",
+      "publishedAt": "2027-01-01T14:45:03Z",
+      "notes": "DeepSeek 系列模型按官方规格声明 1M 上下文、384K 最大输出；明珠上游 /models 不返回上下文字段，数值由插件按模型 id 声明。",
       "asset": {
-        "name": "agent2api-wasm-mingzhu-0.2.6-wasm32-unknown-unknown.zip",
+        "name": "agent2api-wasm-mingzhu-0.2.7-wasm32-unknown-unknown.zip",
         "target": "wasm32-unknown-unknown",
-        "size": 133657,
-        "sha256": "3c05cbeb60e8e5b33ee9a0f4837f3384ea75e3953eeb3603968605c3b2c47e30",
-        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/untagged-2417f870a8a4ba860c3c/agent2api-wasm-mingzhu-0.2.6-wasm32-unknown-unknown.zip"
+        "size": 133795,
+        "sha256": "956b4fc9812080f1d458460b8a92275abae9d6c55b57d0a189d723a7c1697a15",
+        "url": "https://gh-proxy.org/https://github.com/vbox-Ai/agent2api/releases/download/v0.2.7/agent2api-wasm-mingzhu-0.2.7-wasm32-unknown-unknown.zip"
       },
       "icon": "https://gh-proxy.org/https://raw.githubusercontent.com/vbox-Ai/agent2api/main/assets/mingzhu.svg",
-      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.6"
+      "page": "https://github.com/vbox-Ai/agent2api/releases/tag/v0.2.7"
     },
     {
       "id": "agent2api-wasm-trae",
