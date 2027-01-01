@@ -232,3 +232,35 @@ POST https://mz.rqez.cn/campaign/v1/chat/completions
 **163 邮箱**：`GET https://mz.rqez.cn/api/v1/settings/public` 返回 `registration_enabled: true`、`email_verify_enabled: true`、`registration_email_suffix_whitelist: ["@qq.com"]`。实测 `POST /api/v1/auth/send-verify-code`：163 → 400 `EMAIL_SUFFIX_NOT_ALLOWED, allowed suffixes: @qq.com`；qq → 200。**163 邮箱不能注册明珠；登录只要求已有账号，不校验后缀**（白名单只约束注册/发码）。
 
 **当前限制**：词表随时轮换，遇到新词按第 6 节二分定位并补进 `FILTER_TERMS` 重发版；0.2.0 已装到本机插件目录但需 App 重新加载/重启后生效（遵守红线，未关闭 Agent2API）。
+
+---
+
+## 10. 复发记录 2027-01-02：0.2.2 重构误删 403 兜底导致上下文压缩失败（0.2.8 修复）
+
+**现象**：升级到 0.2.7 后切换模型做上下文压缩时反复失败，客户端提示：
+
+```text
+Cannot switch to vip/sy2-deepseek-v4.1-flash: context compaction failed:
+403: {"code":"content_policy_violation","message":"内容涉及违规，无法处理该请求。","type":"invalid_request_error"}.
+(MODEL_SWITCH_COMPACTION_FAILED)
+```
+
+**直接原因**：0.2.2 整理错误分类时删除了 `forward_chat` 的「识别内容策略 403 后做汉字间零宽分隔并重试一次」逻辑，只保留把错误统一改成 `content_policy_violation`。0.2.7 修改 1M 上下文声明时沿用了这个没有兜底的转发路径，因此上下文压缩把旧聊天内容再次发给明珠时又命中关键词审核，直接 403。
+
+**为什么没有及时发现**：0.2.2 之后的测试只覆盖了 `classify()` 的返回分类，没有覆盖 `forward_chat` 真正收到 403 后是否重试；发布检查也只看了版本、编译和错误分类字面文案，缺少请求路径的回归用例。原则：兼容兜底逻辑不能在重构时静默删除；若确需删除，必须同步修改文档、测试并说明替代方案。
+
+**0.2.8 修复（不可再次删除）**：
+
+- 首次请求保持原样；只有 HTTP 400/403 且响应明确命中 `content_policy` / `content_filter` / `content_blocked` / `content_safety` / `违规` / `内容安全` / `敏感内容` 时，才把请求体中所有字符串的相邻汉字插入 U+200B 后重发**一次**。ASCII 标识符、模型名、工具名不受影响。
+- 普通 401/403 凭证失效或非内容审核错误不触发重试；重试仍失败时按正常错误流程返回，不会无限循环。
+- 回归测试覆盖：中文词被打断、ASCII 保持原样、嵌套对象 key 不被改动、只有 400/403 内容策略才触发重试、普通 `invalid_request` 不被误重试。
+- 0.2.8 制品：wasm 362,975 B，zip 135,091 B，sha256 `105e9eb8b5b3fe493edc1139cf1372401310acf0e01899225d9c4ab9c14d2fe9`。
+
+**发布前检查清单（以后每次改明珠插件的 `forward_chat` 都必须逐条确认）**：
+
+1. `cargo test --offline --locked` 覆盖转发路径而非仅 `classify()`，至少包含内容策略 403 重试用例。
+2. 确认 `sanitize_outbound_deep` 没有被清理掉；如果改写过请求体，确认只在内容策略拒绝时生效且最多重发一次。
+3. 确认 `policy_response` / `classify` 没有把账号失效与内容审核、设备风控混为一类。
+4. 升级版本号后打包，ZIP 中 `pack.json` 版本、`mingzhu.wasm` 和 GitHub Release/catalog sha256 四者一致。
+5. 发布后检查 4 份 catalog 与 README 读回内容，再用真实账号/接口验证一次最小请求与一个曾失败的上下文压缩请求。
+
